@@ -20,8 +20,8 @@ const AuthCallback = () => {
         if (role === 'PANEL') {
           navigate('/panel');
         } else {
-          // Default for MEMBER/LEAD for now
-          navigate('/');
+          // Redirect to the generic member dashboard
+          navigate('/dashboard');
         }
       }, 1500);
 
