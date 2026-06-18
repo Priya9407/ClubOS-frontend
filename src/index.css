@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-monokai-bg: #000000;
+  --color-monokai-text: #FCFCFA;
+  --color-monokai-red: #FF6188;
+  --color-monokai-green: #A9DC76;
+  --color-monokai-yellow: #FFD866;
+  --color-monokai-orange: #FC9867;
+  --color-monokai-purple: #AB9DF2;
+  --color-monokai-blue: #78DCE8;
+  
+  --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+}
+
+@layer base {
+  * {
+    border-radius: 0 !important;
+    @apply border-monokai-red/20;
+  }
+  
+  body {
+    @apply bg-monokai-bg text-monokai-text font-mono antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar for terminal feel */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-monokai-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-monokai-red/30 hover:bg-monokai-red/50;
+  }
+}
+
+@layer utilities {
+  .terminal-glow {
+    text-shadow: 0 0 5px rgba(255, 97, 136, 0.5);
+  }
+  
+  .terminal-border {
+    @apply border-2 border-monokai-red shadow-[4px_4px_0px_0px_rgba(255,97,136,0.5)];
+  }
+}
